@@ -1,0 +1,31 @@
+#!/bin/sh
+# Tests for greet.sh. Run with: sh scripts/greet.test.sh
+set -u
+
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+greet="$dir/greet.sh"
+failures=0
+
+# check DESC EXPECTED [ARGS...]: run greet.sh with ARGS and compare stdout and exit status.
+check() {
+  desc=$1
+  expected=$2
+  shift 2
+  actual=$(sh "$greet" "$@")
+  status=$?
+  if [ "$status" -eq 0 ] && [ "$actual" = "$expected" ]; then
+    printf 'ok - %s\n' "$desc"
+  else
+    printf 'not ok - %s\n' "$desc"
+    printf '  expected: %s (exit 0)\n  actual:   %s (exit %s)\n' "$expected" "$actual" "$status"
+    failures=$((failures + 1))
+  fi
+}
+
+check 'no argument greets world' 'Hello, world!'
+check 'name argument greets name' 'Hello, Alice!' Alice
+check 'empty argument greets world' 'Hello, world!' ''
+check 'name with spaces is kept intact' 'Hello, Jane Doe!' 'Jane Doe'
+check 'extra arguments are ignored' 'Hello, Alice!' Alice Bob
+
+[ "$failures" -eq 0 ]
