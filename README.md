@@ -1,4 +1,4 @@
-# gas-city-test (edited by H)
+# gas-city-test (edited by k)
 
 Gas City の PR の流れ（段 3a）を本物の GitHub で確かめるための、試し用のリポジトリ。
 
