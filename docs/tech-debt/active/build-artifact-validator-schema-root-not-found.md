@@ -1,4 +1,5 @@
 # validate_build_artifact.pyがgc.buildのスキーマを見つけられない、または古いスキーマを読む
+
 - **Status:** Open
 - **Priority:** Medium
 - **Category:** Bug
