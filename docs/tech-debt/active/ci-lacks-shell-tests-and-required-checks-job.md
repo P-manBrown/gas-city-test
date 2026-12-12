@@ -1,4 +1,5 @@
 # CIがシェルテストを実行せず、必須のchecks集約ジョブも無い
+
 - **Status:** Open
 - **Priority:** Medium
 - **Category:** Infrastructure
