@@ -32,6 +32,14 @@ check "name with spaces" "Hello, Ada Lovelace!" "Ada Lovelace"
 check "extra arguments are ignored" "Hello, Ada!" Ada Bob
 check "empty argument greets world" "Hello, world!" ""
 check "special characters are printed literally" 'Hello, -n%s\t!' '-n%s\t'
+check "-u greets world in upper case" "HELLO, WORLD!" -u
+check "-u upper-cases the name" "HELLO, ALICE!" -u Alice
+check "-u upper-cases a name with spaces" "HELLO, ADA LOVELACE!" -u "Ada Lovelace"
+check "-u with an empty argument greets world" "HELLO, WORLD!" -u ""
+check "-u ignores extra arguments" "HELLO, ADA!" -u Ada Bob
+check "-u after the name is not an option" "Hello, Alice!" Alice -u
+check "-U is a name, not an option" "Hello, -U!" -U
+check "-u keeps special characters literal" 'HELLO, -N%S\T!' -u '-n%s\t'
 
 if [ "$failures" -eq 0 ]; then
   printf '# all %s cases passed\n' "$total"
