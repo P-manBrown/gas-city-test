@@ -1,4 +1,5 @@
 # scripts/greet.test.shをCIで実行していない
+
 - **Status:** Open
 - **Priority:** Medium
 - **Category:** Test
