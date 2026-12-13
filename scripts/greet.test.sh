@@ -33,9 +33,25 @@ check_greet() {
   assert_eq "$description" "$expected" "$actual"
 }
 
+# check_status <description> <expected-status> [greet.sh arguments...]
+# Runs greet.sh with stdout and stderr discarded and checks only its exit status.
+check_status() {
+  description=$1
+  expected=$2
+  shift 2
+  sh "$greet" "$@" >/dev/null 2>&1
+  status=$?
+  assert_eq "$description" "$expected" "$status"
+}
+
 check_greet 'no argument greets world' 'Hello, world!'
 check_greet 'one argument greets that name' 'Hello, Alice!' Alice
 check_greet 'name with a space is kept intact' 'Hello, Ada Lovelace!' 'Ada Lovelace'
+check_greet 'option -u with no name greets WORLD' 'HELLO, WORLD!' -u
+check_greet 'option -u upper-cases the whole greeting' 'HELLO, ALICE!' -u Alice
+check_greet 'option -u keeps a name with a space intact' 'HELLO, ADA LOVELACE!' -u 'Ada Lovelace'
+check_greet 'double dash ends the options' 'Hello, -u!' -- -u
+check_status 'unknown option exits with status 2' 2 -x
 
 if [ "$failures" -gt 0 ]; then
   printf '%s test case(s) failed\n' "$failures" >&2
