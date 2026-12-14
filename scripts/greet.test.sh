@@ -25,6 +25,8 @@ assert_output() {
 
 assert_output "no argument greets the world" "Hello, world!"
 assert_output "first argument is the name" "Hello, Alice!" Alice
+assert_output "-u upper-cases the default greeting" "HELLO, WORLD!" -u
+assert_output "-u upper-cases the greeting with a name" "HELLO, ALICE!" -u Alice
 
 if [ "$failures" -ne 0 ]; then
   printf '%s test(s) failed\n' "$failures"
