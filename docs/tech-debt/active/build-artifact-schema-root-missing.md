@@ -1,4 +1,5 @@
 # build-artifact検証がrig内でスキーマ（schemas/build）を見つけられず、全てのgc.build.*.v1スキーマで失敗する
+
 - **Status:** Open
 - **Priority:** Medium
 - **Category:** Infrastructure
