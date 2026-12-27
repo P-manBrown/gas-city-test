@@ -16,6 +16,8 @@ assert_eq() {
 
 assert_eq "no argument greets world" "Hello, world!" "$(sh "$dir/greet.sh")"
 assert_eq "one argument greets that name" "Hello, Alice!" "$(sh "$dir/greet.sh" Alice)"
+assert_eq "-u alone greets world in upper case" "HELLO, WORLD!" "$(sh "$dir/greet.sh" -u)"
+assert_eq "-u with a name greets that name in upper case" "HELLO, ALICE!" "$(sh "$dir/greet.sh" -u Alice)"
 
 if [ "$failures" -ne 0 ]; then
   exit 1
