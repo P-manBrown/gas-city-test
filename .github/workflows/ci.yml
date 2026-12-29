@@ -16,3 +16,12 @@ jobs:
           persist-credentials: false
       - name: Run markdownlint-cli2
         run: npx --yes markdownlint-cli2@0.24.2 "**/*.md"
+  greet-test:
+    name: Test greet script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run greet.sh tests
+        run: sh scripts/greet.test.sh
