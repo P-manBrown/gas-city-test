@@ -32,6 +32,8 @@ assert_output() {
 
 assert_output "no argument prints Hello, world!" "Hello, world!" sh "$greet"
 assert_output "name argument prints Hello, Alice!" "Hello, Alice!" sh "$greet" Alice
+assert_output "-u prints HELLO, WORLD!" "HELLO, WORLD!" sh "$greet" -u
+assert_output "-u with a name prints HELLO, ALICE!" "HELLO, ALICE!" sh "$greet" -u Alice
 
 if [ "$failures" -ne 0 ]; then
   printf '%s test(s) failed\n' "$failures"
