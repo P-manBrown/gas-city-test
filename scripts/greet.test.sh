@@ -26,6 +26,9 @@ check() {
 
 check "no argument" "Hello, world!" 0
 check "argument Alice" "Hello, Alice!" 0 Alice
+check "option -u without name" "HELLO, WORLD!" 0 -u
+check "option -u with Alice" "HELLO, ALICE!" 0 -u Alice
+check "-u after name is ignored" "Hello, Alice!" 0 Alice -u
 
 if [ "$failures" -ne 0 ]; then
   printf '%s case(s) failed\n' "$failures" >&2
