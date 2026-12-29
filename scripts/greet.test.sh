@@ -31,6 +31,8 @@ assert_output() {
 
 assert_output 'Hello, world!'
 assert_output 'Hello, Alice!' Alice
+assert_output 'HELLO, WORLD!' -u
+assert_output 'HELLO, ALICE!' -u Alice
 
 if [ "$failures" -ne 0 ]; then
   printf '%s case(s) failed\n' "$failures" >&2
