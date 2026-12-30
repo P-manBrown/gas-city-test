@@ -29,6 +29,8 @@ check() {
 
 check 'no argument' 'Hello, world!'
 check 'argument Alice' 'Hello, Alice!' Alice
+check '-u without argument' 'HELLO, WORLD!' -u
+check '-u with argument Alice' 'HELLO, ALICE!' -u Alice
 
 if [ "$failures" -ne 0 ]; then
   exit 1
