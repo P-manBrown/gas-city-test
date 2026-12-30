@@ -1,6 +1,6 @@
 #!/bin/sh
 # Test scripts/greet.sh: compare stdout (including the trailing newline) and
-# the exit code for a named and a no-argument invocation.
+# the exit code for named, no-argument and upper case (-u) invocations.
 
 greet="$(dirname "$0")/greet.sh"
 failures=0
@@ -35,6 +35,8 @@ nl='
 '
 check "with name" "Hello, Alice!$nl" Alice
 check "without arguments" "Hello, world!$nl"
+check "upper case with name" "HELLO, ALICE!$nl" -u Alice
+check "upper case without arguments" "HELLO, WORLD!$nl" -u
 
 if [ "$failures" -ne 0 ]; then
   printf '%s of %s checks failed\n' "$failures" "$total" >&2
