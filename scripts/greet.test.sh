@@ -29,6 +29,8 @@ check 'no argument' 'Hello, world!'
 check 'name with a space' 'Hello, Ada Lovelace!' 'Ada Lovelace'
 check 'name that looks like an option' 'Hello, -n!' -n
 check 'name with a backslash' "$(printf '%s' 'Hello, a\tb!')" 'a\tb'
+check '-u with a name' 'HELLO, ALICE!' -u Alice
+check '-u without a name' 'HELLO, WORLD!' -u
 
 if [ "$failures" -gt 0 ]; then
   printf '%s of %s cases failed\n' "$failures" "$total" >&2
