@@ -29,6 +29,8 @@ check() {
 
 check 'with name' 'Hello, Alice!' Alice
 check 'without arguments' 'Hello, world!'
+check 'upper-case with name' 'HELLO, ALICE!' -u Alice
+check 'upper-case without name' 'HELLO, WORLD!' -u
 
 if [ "$failures" -eq 0 ]; then
     echo 'All greet tests passed.'
