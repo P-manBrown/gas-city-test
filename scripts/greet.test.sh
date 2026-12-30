@@ -27,6 +27,10 @@ assert_output 'no argument greets the world' 'Hello, world!'
 assert_output 'a name argument greets that name' 'Hello, Alice!' Alice
 assert_output 'a name with a space stays one name' 'Hello, Ada Lovelace!' 'Ada Lovelace'
 assert_output 'an empty argument greets an empty name' 'Hello, !' ''
+assert_output '-u alone greets the world in upper case' 'HELLO, WORLD!' -u
+assert_output '-u with a name greets that name in upper case' 'HELLO, ALICE!' -u Alice
+assert_output '-u with a name with a space stays one name' 'HELLO, ADA LOVELACE!' -u 'Ada Lovelace'
+assert_output '-u with an empty argument greets an empty name' 'HELLO, !' -u ''
 
 if [ "$failures" -ne 0 ]; then
   printf '%s test(s) failed\n' "$failures"
