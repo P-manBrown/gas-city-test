@@ -16,6 +16,8 @@ check() {
 
 check 'greets the given name' 'Hello, Alice!' "$(sh "$dir/greet.sh" Alice)"
 check 'greets the world without arguments' 'Hello, world!' "$(sh "$dir/greet.sh")"
+check 'greets the given name in upper case with -u' 'HELLO, ALICE!' "$(sh "$dir/greet.sh" -u Alice)"
+check 'greets the world in upper case with -u alone' 'HELLO, WORLD!' "$(sh "$dir/greet.sh" -u)"
 
 [ "$failures" -eq 0 ] || exit 1
 exit 0
