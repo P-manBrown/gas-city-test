@@ -1,4 +1,5 @@
 # シェルスクリプトのテストがCIで走らず、必須のチェックになっていない
+
 - **Status:** Open
 - **Priority:** Medium
 - **Category:** Test
