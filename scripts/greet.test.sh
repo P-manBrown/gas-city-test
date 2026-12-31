@@ -1,5 +1,6 @@
 #!/bin/sh
-# Check that greet.sh greets the given name, or "world" when none is given.
+# Check that greet.sh greets the given name, or "world" when none is given,
+# and in upper case with -u.
 set -eu
 
 script="$(dirname -- "$0")/greet.sh"
@@ -23,6 +24,8 @@ check() {
 
 check 'no argument greets world' 'Hello, world!'
 check 'name argument greets the name' 'Hello, Alice!' Alice
+check '-u without name greets WORLD in upper case' 'HELLO, WORLD!' -u
+check '-u with name greets the name in upper case' 'HELLO, ALICE!' -u Alice
 
 if [ "$failures" -ne 0 ]; then
   exit 1
