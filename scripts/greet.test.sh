@@ -1,5 +1,6 @@
 #!/bin/sh
-# Tests for greet.sh: the greeting with a name and without arguments.
+# Tests for greet.sh: the greeting with a name and without arguments,
+# and the upper-case greeting with -u, with a name and without one.
 # Exits 0 when every case passes and 1 when any case fails.
 
 script_dir=$(dirname -- "$0")
@@ -30,6 +31,8 @@ check() {
 
 check 'greets the given name' 'Hello, Alice!' Alice
 check 'greets world without arguments' 'Hello, world!'
+check 'greets the given name in upper case with -u' 'HELLO, ALICE!' -u Alice
+check 'greets world in upper case with only -u' 'HELLO, WORLD!' -u
 
 if [ "$failures" -ne 0 ]; then
   exit 1
