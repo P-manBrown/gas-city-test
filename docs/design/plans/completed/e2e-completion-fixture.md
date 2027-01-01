@@ -13,3 +13,4 @@ my-city の `test/e2e/flow-routing.full.e2e.test.ts` が、この計画の完了
 ## Decision Log
 
 - 2026-12-29: my-city の flow-routing の計画の E2E のために置いた
+  - 書き写さない: E2E のためだけに置いた計画固有の経緯で、横断的な設計判断・技術的負債・恒久ルールに当たらないため
